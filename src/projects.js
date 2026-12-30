@@ -1,6 +1,36 @@
 const projects = [
   {
     id: 1,
+    title: "ModelNova Fusion Studio — ML Platform for Edge Targets",
+    category: "ML Infrastructure / Backend",
+    description:
+      "ML platform covering model training workflows, cloud compilation, device deployment and live inference. I work across Python/FastAPI services, asynchronous job orchestration with cancellation and recovery from partial failures, and experiment restoration with SQLite/SQLAlchemy.",
+    used: ["Python", "FastAPI", "Go", "Docker", "Argo", "SQLite"],
+    link: "",
+    repo: "",
+  },
+  {
+    id: 2,
+    title: "Schema-Driven Go CLI & Streaming Inference",
+    category: "Developer Tools / Systems",
+    description:
+      "Extended a Cobra-based Go CLI generated from OpenAPI 3.1 schemas with typed requests and device discovery, plus reusable Server-Sent Events handling that streams inference logs linked to sessions with bounded cleanup.",
+    used: ["Go", "Cobra", "OpenAPI 3.1", "SSE", "WebSockets"],
+    link: "",
+    repo: "",
+  },
+  {
+    id: 3,
+    title: "Edge Model Compilation & Deployment",
+    category: "Edge AI / Model Deployment",
+    description:
+      "Integrated STM32N6 compilation with cloud compilation, library packaging and firmware generation, validating INT8 models. Simplified Raspberry Pi deployment with verified archives and atomic writes — a refactor that removed 6,534 lines, backed by 47 tests.",
+    used: ["PyTorch", "TensorFlow Lite", "ONNX", "ExecuTorch", "INT8"],
+    link: "",
+    repo: "",
+  },
+  {
+    id: 4,
     title: "Patient-Specific Seizure Detection",
     category: "AI / Deep Learning",
     description:
@@ -8,36 +38,6 @@ const projects = [
     used: ["Python", "TensorFlow/Keras", "Streamlit", "NumPy", "Pandas"],
     link: "",
     repo: "https://github.com/Arunkumar-eng",
-  },
-  {
-    id: 2,
-    title: "Public Chatting Forum",
-    category: "Networking / Web",
-    description:
-      "Real-time chat application using WebSocket communication for low-latency, bidirectional messaging on a LAN. Integrated No-IP dynamic DNS for stable access and supports concurrent sessions with efficient message broadcast.",
-    used: ["Python", "Flask", "Socket.io", "HTML/CSS", "JavaScript"],
-    link: "",
-    repo: "https://github.com/Arunkumar-eng",
-  },
-  {
-    id: 3,
-    title: "Notes Manager",
-    category: "Web Application",
-    description:
-      "Web application that allows users to create, edit, and manage their to-do lists with a clean, intuitive interface.",
-    used: ["React", "Bootstrap 5"],
-    link: "https://arunkumar-eng.github.io/Notes-Manager/",
-    repo: "https://github.com/Arunkumar-eng/Notes-Manager/",
-  },
-  {
-    id: 4,
-    title: "News App",
-    category: "Web Application",
-    description:
-      "Web application that uses Google's News API to fetch and display the current top headlines with category-based filtering.",
-    used: ["Django", "Google News API", "Python"],
-    link: "https://news-app-arunkumar49r.vercel.app/",
-    repo: "https://github.com/Arunkumar-eng/NewsApp",
   },
 ];
 

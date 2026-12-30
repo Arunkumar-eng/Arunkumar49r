@@ -6,52 +6,77 @@ const skills = [
   {
     icon: "fa-solid fa-code",
     title: "Languages",
-    items: ["C", "C++", "Python", "Java", "R"],
+    items: ["Python", "Go", "C++", "TypeScript", "C", "Java"],
   },
   {
-    icon: "fa-solid fa-globe",
-    title: "Web & Frameworks",
+    icon: "fa-solid fa-server",
+    title: "Backend",
     items: [
-      "React",
-      "Electron",
-      "Flask",
       "FastAPI",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Bootstrap",
+      "Flask",
+      "Async / Concurrency",
+      "SSE / WebSockets",
+      "REST / OpenAPI 3.1",
+      "SQLite / SQLAlchemy",
       "MongoDB",
-      "SQL",
+    ],
+  },
+  {
+    icon: "fa-solid fa-brain",
+    title: "ML Infrastructure",
+    items: [
+      "PyTorch",
+      "TensorFlow Lite",
+      "ONNX",
+      "ExecuTorch",
+      "INT8 Quantization",
+      "Edge Deployment",
+      "RAG",
     ],
   },
   {
     icon: "fa-solid fa-tools",
     title: "Tools & Platforms",
-    items: ["Git", "Linux", "Vercel", "Electron", "Qt", "Yocto"],
-  },
-  {
-    icon: "fa-solid fa-microchip",
-    title: "Core CS",
     items: [
-      "Data Structures",
-      "Algorithms",
-      "Operating Systems",
-      "Networking",
-      "Low-Level Design",
-      "Embedded Systems",
+      "Docker",
+      "Argo",
+      "Git / GitLab CI/CD",
+      "Linux",
+      "pytest",
+      "React / Electron",
+      "Qt",
     ],
   },
 ];
 
-const experienceBullets = [
-  "Architected the frontend for a React + Electron-based AI training application deployed to 50+ edge devices, engineering a robust Pause/Resume mechanism handling complex state synchronization and concurrency.",
-  "Developed a RAG-based text analysis interface supporting file uploads and real-time token streaming, optimizing asynchronous error handling for non-blocking UI updates during heavy inference.",
-  "Slashed subsequent application launch times by 92% (2.5 min → 12 sec) by designing a persistent state-tracking marker file to bypass redundant package installations.",
-  "Orchestrated end-to-end frontend workflow for audio model training — from dataset selection to annotation to training — creating a seamless multi-step user journey with centralized state validation.",
-  "Implemented an automated CUDA installation process, increasing GPU-accelerated training efficiency by 40% on compatible systems.",
-  "Designed and delivered an internal regression dashboard for Cisco Systems using Flask + React, improving test result visibility for QA teams by 40%.",
-  "Engineered a Qt-based WLAN connectivity UI on Yocto embedded Linux for the Synaptics Astra board; enabled WPA2/WPA3 authentication and improved network stability by 35%.",
-  "Developed a Qt-based Bluetooth manager for the Synaptics Astra board with 99% pairing reliability.",
+const experience = [
+  {
+    role: "Senior Software Engineer",
+    company: "EmbedUR Systems",
+    location: "Chennai, Tamil Nadu",
+    date: "Sep 2026 — Present",
+    bullets: [
+      "Build ModelNova Fusion Studio, an ML platform for edge targets — training workflows, device deployment and live inference across Python/FastAPI services and a schema-driven Go CLI (OpenAPI 3.1, typed requests, device discovery).",
+      "Simplified Raspberry Pi deployment, replacing a separate SSH/SFTP implementation with verified deployment archives and atomic writes; the refactor removed 6,534 lines and is backed by 47 tests.",
+      "Integrated STM32N6 model compilation with cloud compilation, library packaging and firmware generation, validating INT8 models across PyTorch, TensorFlow Lite, ONNX and ExecuTorch.",
+      "Built reusable Server-Sent Events handling for streaming inference logs linked to sessions, with cancellation and bounded cleanup for background jobs.",
+      "Tracked Argo cloud-conversion jobs by experiment with ONNX artifact reuse, and restored missing experiments idempotently using Python, SQLAlchemy and SQLite.",
+    ],
+  },
+  {
+    role: "Software Engineer",
+    company: "EmbedUR Systems",
+    location: "Chennai, Tamil Nadu",
+    date: "Mar 2024 — Sep 2026",
+    bullets: [
+      "Cut macOS repeat launch time by ~92% (150s → 12s) by redesigning install checks to skip redundant package installation.",
+      "Built Python/FastAPI services for model-training workflows with pause/resume, asynchronous job orchestration, and diagnosis of a worker-completion / result-publication race.",
+      "Integrated retrieval-augmented generation (RAG) into a document Q&A workflow with real-time token streaming.",
+      "Connected React/Electron training controls to Python services over IPC with session-based frame streaming for live device inference.",
+      "Built a Flask + React + MongoDB regression-analytics dashboard for comparing test results, with caching of external-service results.",
+      "Developed Qt/C++ Wi-Fi and Bluetooth controls for Linux-based devices before moving to the ML platform team.",
+    ],
+  },
 ];
 
 const achievements = [
@@ -169,17 +194,18 @@ function App() {
         <div className="container">
           <div className="hero__content">
             <p className="hero__greeting">Hi, my name is</p>
-            <h1 className="hero__name">Arunkumar R.</h1>
-            <h2 className="hero__title">Software Engineer</h2>
+            <h1 className="hero__name">Arunkumar Ramar</h1>
+            <h2 className="hero__title">
+              Senior Software Engineer — Backend &amp; ML Infrastructure
+            </h2>
             <p className="hero__bio">
-              I build scalable, efficient solutions across full-stack and
-              embedded domains — from React + Electron desktop apps deployed to
-              edge devices, to Qt interfaces on embedded Linux. Currently
-              engineering AI-enabled applications at{" "}
+              Python, Go, FastAPI, PyTorch. I build ML platform engineering
+              and edge model deployment systems — from training a model to
+              running it on a physical device — at{" "}
               <strong style={{ color: "var(--accent-primary)" }}>
                 EmbedUR Systems
               </strong>
-              .
+              , Chennai.
             </p>
             <div className="hero__actions">
               <a href="#contact" className="btn btn--primary">
@@ -211,33 +237,37 @@ function App() {
           <div className="about__content">
             <FadeIn className="about__text">
               <p>
-                Enthusiastic Software Engineer with hands-on experience in
-                full-stack development and embedded systems. I have a strong
-                foundation in data structures, algorithms, and system-level
-                programming, with a proven ability to deliver scalable,
-                efficient solutions in complex software environments.
+                Senior Software Engineer with ~2.8 years of experience in
+                backend engineering, systems engineering and AI/ML
+                infrastructure. On ModelNova Fusion Studio, an ML platform
+                for edge targets, I work across Python/FastAPI APIs, a
+                schema-driven Go CLI, cloud compilation, embedded deployment
+                and live inference over SSE/WebSockets.
               </p>
               <p>
-                I specialize in bridging hardware and software workflows —
-                particularly in developing AI-enabled desktop applications and
-                embedded device integrations. I'm motivated to continuously
-                learn emerging technologies and contribute to impactful
-                projects that solve real-world problems.
+                My focus is clear interfaces, reliable asynchronous job
+                orchestration, recovery from partial failures, and tests that
+                catch regressions before release — including 11 independently
+                verified defect fixes, 3 of them critical.
               </p>
             </FadeIn>
 
             <FadeIn className="about__highlights">
               <div className="highlight-card">
-                <div className="highlight-card__value">2+</div>
+                <div className="highlight-card__value">~2.8</div>
                 <div className="highlight-card__label">Years of Experience</div>
               </div>
               <div className="highlight-card">
-                <div className="highlight-card__value">50+</div>
-                <div className="highlight-card__label">Edge Devices Deployed</div>
+                <div className="highlight-card__value">11</div>
+                <div className="highlight-card__label">
+                  Verified Defect Fixes (3 Critical)
+                </div>
               </div>
               <div className="highlight-card">
                 <div className="highlight-card__value">92%</div>
-                <div className="highlight-card__label">Launch Time Reduced</div>
+                <div className="highlight-card__label">
+                  Startup Reduced (150s → 12s)
+                </div>
               </div>
               <div className="highlight-card">
                 <div className="highlight-card__value">1776</div>
@@ -257,30 +287,32 @@ function App() {
             <div className="section__divider" />
           </FadeIn>
 
-          <FadeIn>
-            <div className="experience__card">
-              <div className="experience__header">
-                <div>
-                  <div className="experience__role">Software Engineer</div>
-                  <div className="experience__company">EmbedUR Systems</div>
-                </div>
-                <div className="experience__meta">
-                  <div className="location">
-                    <i className="fa-solid fa-location-dot" /> Chennai, Tamil Nadu
+          {experience.map((job) => (
+            <FadeIn key={job.role}>
+              <div className="experience__card">
+                <div className="experience__header">
+                  <div>
+                    <div className="experience__role">{job.role}</div>
+                    <div className="experience__company">{job.company}</div>
                   </div>
-                  <div className="date">Mar 2024 — Present</div>
+                  <div className="experience__meta">
+                    <div className="location">
+                      <i className="fa-solid fa-location-dot" /> {job.location}
+                    </div>
+                    <div className="date">{job.date}</div>
+                  </div>
                 </div>
-              </div>
 
-              <div className="experience__bullets">
-                {experienceBullets.map((b, i) => (
-                  <div className="experience__bullet" key={i}>
-                    <span>{b}</span>
-                  </div>
-                ))}
+                <div className="experience__bullets">
+                  {job.bullets.map((b, i) => (
+                    <div className="experience__bullet" key={i}>
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          </FadeIn>
+            </FadeIn>
+          ))}
         </div>
       </section>
 
@@ -428,27 +460,27 @@ function App() {
             <p className="section__label">Contact</p>
             <h3 className="section__title">Let's connect.</h3>
             <p className="section__subtitle">
-              I'm currently open to opportunities and collaborations. Whether
+              I'm open to backend, platform and ML infrastructure opportunities in Bengaluru, Chennai and remote-India roles. Whether
               you have a question or just want to say hello — my inbox is always
               open.
             </p>
 
-            <a href="mailto:arn.k49r@gmail.com" className="btn btn--primary">
+            <a href="mailto:arunkumarramar49@gmail.com" className="btn btn--primary">
               <i className="fa-solid fa-envelope" /> Say Hello
             </a>
 
             <div className="contact__links">
               <a
-                href="mailto:arn.k49r@gmail.com"
+                href="mailto:arunkumarramar49@gmail.com"
                 className="contact__link"
               >
-                <i className="fa-solid fa-envelope" /> arn.k49r@gmail.com
+                <i className="fa-solid fa-envelope" /> arunkumarramar49@gmail.com
               </a>
               <a
-                href="tel:+917200909197"
+                href="tel:+917904489119"
                 className="contact__link"
               >
-                <i className="fa-solid fa-phone" /> +91 7200909197
+                <i className="fa-solid fa-phone" /> +91 79044 89119
               </a>
               <a
                 href="https://github.com/Arunkumar-eng"
@@ -475,7 +507,7 @@ function App() {
       <footer className="footer">
         <div className="container">
           <p className="footer__text">
-            Designed & Built by <span>Arunkumar R</span> ·{" "}
+            Designed & Built by <span>Arunkumar Ramar</span> ·{" "}
             {new Date().getFullYear()}
           </p>
         </div>
